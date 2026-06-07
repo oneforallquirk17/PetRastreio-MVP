@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RadarPet - Perfil de Resgate</title>
+    <!-- Link para ícones modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style-perfil.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO DO PERFIL -->
+<header class="perfil-header" style="background-color: #0A4DA2;">
+    <i class="fas fa-paw" style="color: #FF7A00;"></i>
+    <span>PET RASTREIO • Resgate Seguro</span>
+</header>
+
+    <main class="perfil-conteudo">
+        
+        <!-- CARD PRINCIPAL DO PET -->
+        <div class="perfil-card">
+            <div class="avatar-pet">🐶</div>
+            <h1 id="exibir-nome-pet">Carregando...</h1>
+            <p id="exibir-porte-pet" class="badge-porte">Porte: Identificando...</p>
+            
+            <hr class="divisor">
+
+            <!-- INFORMAÇÕES DO TUTOR -->
+            <div class="tutor-info">
+                <p class="label-tutor">Tutor(a) Responsável:</p>
+                <h3 id="exibir-nome-dono">Buscando no sistema...</h3>
+            </div>
+        </div>
+
+        <!-- SINALIZAÇÃO DE ALERTA ATIVO -->
+        <div class="painel-status-alerta">
+            <i class="fas fa-exclamation-circle"></i>
+            <div>
+                <h4>Pet em Modo de Busca</h4>
+                <p>O tutor ativou o sinal de desaparecimento na rede.</p>
+            </div>
+        </div>
+
+        <!-- BOTÕES DE AÇÃO DO BOM SAMARITANO -->
+        <div class="botoes-acao">
+            
+            <!-- Botão de GPS integrado (O perfil.js vai controlar e fazer funcionar) -->
+            <button id="btn-enviar-localizacao" class="btn-gps">
+                <i class="fas fa-map-marker-alt"></i> Enviar Minha Localização Atual
+            </button>
+
+            <!-- Botão de Ligação Direta -->
+            <a id="link-ligar-dono" href="tel:#" class="btn-ligar">
+                <i class="fas fa-phone-alt"></i> Ligar para o Tutor Agora
+            </a>
+            
+        </div>
+
+    </main>
+
+    <footer class="perfil-footer">
+        Obrigado por ajudar a devolver esse amigo para o seu lar seguro! ✨
+    </footer>
+
+    <!-- Seu script atual de controle (Ele já está perfeito!) -->
+    <script src="perfil.js"></script>
+</body>
+</html>

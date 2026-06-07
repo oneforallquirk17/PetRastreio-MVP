@@ -1,0 +1,215 @@
+/* RESET E CONFIGURAÇÕES BASES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --azul-primario: #0A4DA2;     /* Atualizado */
+    --azul-secundario: #3B82F6;   /* Atualizado */
+    --azul-fundo: #F4F7FC;        /* Atualizado */
+    --branco: #ffffff;
+    --texto-escuro: #2D3748;      /* Atualizado */
+    --texto-mutado: #A0AEC0;      /* Atualizado */
+    --vermelho-alerta: #E53E3E;   /* Atualizado */
+    --verde-sucesso: #10B981;     /* Atualizado */
+    --sombra: 0 10px 25px rgba(59, 130, 246, 0.08);
+}
+
+body {
+    background-color: var(--azul-fundo);
+    color: var(--texto-escuro);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    align-items: center;
+}
+
+.perfil-header, .perfil-conteudo, .perfil-footer {
+    width: 100%;
+    max-width: 480px;
+}
+
+/* CABEÇALHO DO PERFIL */
+.perfil-header {
+    background-color: var(--azul-primario);
+    color: var(--branco);
+    padding: 15px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: var(--sombra);
+}
+
+/* ÁREA DE CONTEÚDO */
+.perfil-conteudo {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* CARD DE INFORMAÇÕES DO PET */
+.perfil-card {
+    background-color: var(--branco);
+    border-radius: 16px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: var(--sombra);
+}
+
+.avatar-pet {
+    font-size: 48px;
+    background-color: var(--azul-fundo);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px auto;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.perfil-card h1 {
+    font-size: 26px;
+    color: var(--azul-primario);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.badge-porte {
+    display: inline-block;
+    padding: 6px 16px;
+    background-color: var(--azul-fundo);
+    color: var(--azul-primario);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.divisor {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 20px 0;
+}
+
+.tutor-info {
+    text-align: left;
+    background-color: #fafafa;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 4px solid var(--azul-secundario);
+}
+
+.label-tutor {
+    font-size: 11px;
+    color: var(--texto-mutado);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.tutor-info h3 {
+    font-size: 16px;
+    color: var(--texto-escuro);
+}
+
+/* PAINEL DE STATUS (INFORMA EM QUE ESTADO O PRODUTO ESTÁ) */
+.painel-status-alerta {
+    background-color: #fff5f5;
+    border: 1px solid #ffe3e3;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--sombra);
+}
+
+.painel-status-alerta i {
+    font-size: 24px;
+    color: var(--vermelho-alerta);
+}
+
+.painel-status-alerta h4 {
+    font-size: 14px;
+    color: #c92a2a;
+    font-weight: 700;
+}
+
+.painel-status-alerta p {
+    font-size: 12px;
+    color: #e03131;
+}
+
+/* BOTÕES DE INTERAÇÃO DO DISPOSITIVO */
+.botoes-acao {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* Botão de Localização (Estilo Alerta Ativado) */
+.btn-gps {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--vermelho-alerta); /* Entra em vermelho piscando ou chamativo */
+    color: var(--branco);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-gps:active {
+    transform: scale(0.98);
+}
+
+/* Botão de Ligação Direta (Estilo Verde de Sucesso/Chamada) */
+.btn-ligar {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--verde-sucesso);
+    color: var(--branco);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.btn-ligar:active {
+    transform: scale(0.98);
+}
+
+/* RODAPÉ DO PERFIL */
+.perfil-footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--texto-mutado);
+    line-height: 1.4;
+}

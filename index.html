@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RadarPet - Proteção Inteligente</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <div id="tela-login" class="container-login">
+        <div class="login-logo-area">
+            <div class="logo-icone-combinado">
+                <i class="fas fa-paw paw-bg"></i>
+                <i class="fas fa-cat cat-inside"></i>
+            </div>
+            <h2>LOGIN</h2>
+        </div>
+
+        <form id="form-login" class="login-formulario">
+            <div class="login-campo">
+                <input type="text" id="login-usuario" placeholder="USUÁRIO" required>
+            </div>
+            <div class="login-campo">
+                <input type="password" id="login-senha" placeholder="SENHA" required>
+            </div>
+            
+            <div class="login-opcoes">
+                <label><input type="checkbox" checked> MANTER CONECTADO</label>
+                <a href="#" onclick="alert('Funcionalidade simulada para o MVP!')">REDEFINIR SENHA</a>
+            </div>
+
+            <button type="submit" class="btn-entrar">ENTRAR</button>
+        </form>
+
+        <div class="outras-formas">
+            <p>OUTRAS FORMAS DE LOGIN</p>
+            <div class="icones-sociais">
+                <i class="fab fa-google"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-apple"></i>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="app-container" class="app-escondido">
+        
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-badge-mini">
+                    <i class="fas fa-paw"></i>
+                </div>
+                <div>
+                    <h1>PET <span class="txt-laranja">RASTREIO</span></h1>
+                    <p class="slogan">The Winners • Proteção Integrada</p>
+                </div>
+            </div>
+            <div class="header-perfil">
+                <i class="far fa-bell notificacao-badge"><span>3</span></i>
+                <div class="user-avatar">🐶</div>
+            </div>
+        </header>
+
+        <main class="app-conteudo">
+
+            <section id="tela-mapa" class="tela-app ativa">
+                <div class="card-pet-topo">
+                    <div class="pet-img-circle">🐕</div>
+                    <div class="pet-status-info">
+                        <h3>BUDDY</h3>
+                        <p>Golden Retriever • 3 anos</p>
+                        <span class="status-tags">
+                            <i class="fas fa-battery-three-quarters"></i> 78% • 
+                            <span class="cor-online">● Online</span> • 
+                            <span class="badge-gps-mini">GPS</span>
+                        </span>
+                    </div>
+                    <i class="fas fa-chevron-right seta-card"></i>
+                </div>
+
+                <div class="mapa-container-fofinho">
+                    <div class="mapa-container-fofinho">
+                        <div id="mapa-id" style="width: 100%; height: 100%; z-index: 1;"></div>
+                        
+                        <!-- CONTROLES FLUTUANTES DO MAPA (Zoom + Novo Botão de Recentralizar) -->
+                            <div class="botoes-zoom-flutuantes" style="z-index: 1000; position: absolute; right: 15px; top: 15px; display: flex; flex-direction: column; gap: 8px;">
+                                <!-- Botão de Ampliar -->
+                                <button onclick="ampliarMapa()" style="width: 40px; height: 40px; background-color: #FFFFFF; border: none; border-radius: 12px; color: #0A4DA2; font-size: 18px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; display: flex; align-items: center; justify-content: center;"><i class="fas fa-plus"></i></button>
+                                
+                                <!-- Botão de Reduzir -->
+                                <button onclick="reduzirMapa()" style="width: 40px; height: 40px; background-color: #FFFFFF; border: none; border-radius: 12px; color: #0A4DA2; font-size: 18px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; display: flex; align-items: center; justify-content: center;"><i class="fas fa-minus"></i></button>
+                                
+                                <!-- 🚀 NOVO: Botão de Recentralizar Mapa (Ícone de Alvo/Mira) -->
+                                <button onclick="recentralizarMapa()" title="Recentralizar no Pet" style="width: 40px; height: 40px; background-color: #0A4DA2; border: none; border-radius: 12px; color: #FFFFFF; font-size: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-crosshairs"></i>
+                                </button>
+                            </div>
+                        
+                        <div class="endereco-mapa-box" style="z-index: 1000; position: absolute; bottom: 0; width: 100%;">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="endereco-texto">
+                                <h4>R. das Flores, 123 - Jardim Paulista</h4>
+                                <p>São Paulo - SP • <span class="txt-laranja">Precisão: 5m</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class="banner-premium">
+                    <i class="fas fa-crown icone-coroa"></i>
+                    <div class="premium-txt">
+                        <h4>SEJA PREMIUM</h4>
+                        <p>Garanta recursos exclusivos e mais segurança.</p>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </section>
+
+            <section id="tela-cadastro" class="tela-app">
+                <div class="tela-cabecalho">
+                    <i class="fas fa-plus-circle icone-tela"></i>
+                    <h2>Nova Medalha Inteligente</h2>
+                    <p>Gere o código QR exclusivo para colar na coleira do pet.</p>
+                </div>
+
+                <form id="form-cadastro" class="app-formulario">
+                    <div class="campo-grupo">
+                        <label for="nome-dono"><i class="fas fa-user"></i> Nome do Tutor</label>
+                        <input type="text" id="nome-dono" placeholder="Nome completo" required>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="telefone-dono"><i class="fas fa-phone"></i> Telefone</label>
+                        <input type="tel" id="telefone-dono" placeholder="(81) 99999-9999" required>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="nome-pet"><i class="fas fa-dog"></i> Nome do Pet</label>
+                        <input type="text" id="nome-pet" placeholder="Ex: Buddy" required>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="porte-pet"><i class="fas fa-ruler-combined"></i> Porte</label>
+                        <select id="porte-pet" required>
+                            <option value="">Selecione...</option>
+                            <option value="Pequeno">Pequeno</option>
+                            <option value="Médio">Médio</option>
+                            <option value="Grande">Grande</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-principal">
+                        <i class="fas fa-qrcode"></i> Criar Código QR Azul/Laranja
+                    </button>
+
+                    <div id="wrapper-qrcode" class="wrapper-qrcode hidden">
+                        <div id="area-qrcode"></div>
+                        <p class="aviso-qrcode">🍊 Pronto! Vincule este QR Code à medalha do seu pet.</p>
+                    </div>
+                </form>
+            </section>
+
+<section id="tela-alerta" class="tela-app">
+    <div class="tela-cabecalho">
+        <i class="fas fa-bullhorn icone-tela cor-perigo"></i>
+        <h2>Alerta de Desaparecimento</h2>
+        <p>Seu amigo sumiu? Ative o sinalizador imediatamente na rede.</p>
+    </div>
+
+    <form id="form-alerta" class="app-formulario">
+        <div class="campo-grupo">
+            <label for="id-medalha"><i class="fas fa-search"></i> Nome do Pet</label>
+            <input type="text" id="id-medalha" placeholder="Ex: Buddy" required>
+        </div>
+        <div class="campo-grupo">
+            <label for="local-sumiu"><i class="fas fa-map-marked-alt"></i> Último Local</label>
+            <input type="text" id="local-sumiu" placeholder="Ex: Avenida Paulista, São Paulo" required>
+        </div>
+        
+        <div class="campo-duplo" style="display: flex; gap: 10px;">
+            <div class="campo-grupo" style="flex: 1;">
+                <label for="alerta-idade"><i class="fas fa-birthday-cake"></i> Idade</label>
+                <input type="text" id="alerta-idade" placeholder="Ex: 3 anos" required>
+            </div>
+            <div class="campo-grupo" style="flex: 1;">
+                <label for="alerta-vacinado"><i class="fas fa-syringe"></i> Vacinado?</label>
+                <select id="alerta-vacinado" required>
+                    <option value="Sim">Sim</option>
+                    <option value="Não">Não</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="campo-duplo" style="display: flex; gap: 10px;">
+            <div class="campo-grupo" style="flex: 1;">
+                <label for="alerta-pelagem"><i class="fas fa-palette"></i> Pelagem</label>
+                <input type="text" id="alerta-pelagem" placeholder="Ex: Caramelo" required>
+            </div>
+            <div class="campo-grupo" style="flex: 1;">
+                <label for="alerta-coleira"><i class="fas fa-vest"></i> Cor da Coleira</label>
+                <input type="text" id="alerta-coleira" placeholder="Ex: Vermelha" required>
+            </div>
+        </div>
+
+        <div class="campo-grupo">
+            <label for="alerta-temperamento"><i class="fas fa-smile-beam"></i> Temperamento do Pet</label>
+            <select id="alerta-temperamento" required>
+                <option value="Dócil e Amigável">Dócil e Amigável (Pode se aproximar)</option>
+                <option value="Assustado / Bravo">Assustado / Bravo (Cuidado ao aproximar)</option>
+                <option value="Arisco / Corre fácil">Arisco / Corre fácil (Apenas monitore)</option>
+            </select>
+        </div>
+
+        <button id="btn-alerta" type="button" class="btn-principal btn-emergencia">
+            <i class="fas fa-bell"></i> Disparar Alerta na Comunidade
+        </button>
+    </form>
+</section>
+
+        </main>
+
+        <nav class="app-menu">
+            <button class="menu-item ativo" onclick="mudarTela('tela-mapa')">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>MAPA</span>
+            </button>
+            <button class="menu-item" onclick="mudarTela('tela-cadastro')">
+                <i class="fas fa-plus-circle"></i>
+                <span>CADASTRAR</span>
+            </button>
+            <button class="menu-item" onclick="mudarTela('tela-alerta')">
+                <i class="fas fa-bullhorn"></i>
+                <span>ALERTAR</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
